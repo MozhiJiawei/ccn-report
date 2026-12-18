@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from report_archive_layout import IGNORED_DIRECTORY_NAMES, is_valid_report_dir_name
+from report_archive_layout import IGNORED_DIRECTORY_NAMES, is_pptx_preview, is_valid_report_dir_name
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -103,13 +103,15 @@ def check_report_contents(report_dir: Path, errors: list[str]) -> None:
             continue
         if path.name in ALLOWED_REPORT_FILENAMES:
             continue
+        if is_pptx_preview(path, report_dir):
+            continue
         if path.suffix.lower() in ALLOWED_REPORT_SUFFIXES:
             if path.suffix.lower() == ".html":
                 check_html_archive(path, errors)
             continue
         fail(
             f"Report directory contains a non-archival file: {path.relative_to(REPO_ROOT)}. "
-            "Only dependency-free HTML, PPTX, and README.md are allowed.",
+            "Only dependency-free HTML, PPTX, its same-name PNG preview, and README.md are allowed.",
             errors,
         )
 
