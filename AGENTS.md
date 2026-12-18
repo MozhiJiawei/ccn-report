@@ -44,6 +44,7 @@
 
 - dependency-free HTML：必须是 SingleFile 单文件 HTML，离线打开不依赖旁路 CSS、JS、图片或字体文件。
 - PPTX：可编辑或可演示的幻灯片文件。
+- PNG：从最终 PPTX 导出的整页放映预览，与 PPTX 同名且位于同一报告目录。CCN 新交付和当前待交付批次必须提供此预览。
 - `README.md`：必需，用于提供 SMART 技术一句话总结，并可补充来源摘要或人工核验备注。
 
 ### README SMART Summary
@@ -72,7 +73,7 @@ python scripts/export_singlefile_archive.py --root <html-root> <entry.html> --ou
 - 入口页会索引子报告时，追加 `--recursive-linked-html`。
 - 导出器会扫描 HTML 中的本地 `href`、`src` 和 CSS `url(...)` 引用；资源位于 `--root` 外时，会自动上移临时 HTTP 服务根目录，同时保持输出仍相对于 `--root`。
 - SingleFile 若产出空的 `data:` 图片会判定导出失败，避免把本地图片加载失败的残缺页面归档。
-- 导出后报告目录只保留 HTML、PPTX 和 `README.md`。
+- 导出后报告目录只保留 HTML、PPTX、同名 PNG 预览和 `README.md`。
 - 其他参数按需查看 `python scripts/export_singlefile_archive.py --help`。
 
 ## Release Packages
@@ -103,7 +104,7 @@ python scripts/release_compressed_archive.py --quality 70
 .md .markdown
 ```
 
-HTML 和 PPTX 都是正式交付件，默认走 LFS；
+HTML 和 PPTX 默认走 LFS，PNG 预览作为普通 Git 二进制文件。
 
 ## Pre-Commit Gates
 

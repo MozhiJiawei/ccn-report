@@ -15,7 +15,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
-from report_archive_layout import find_report_dirs, report_date
+from report_archive_layout import find_report_dirs, is_pptx_preview, report_date
 
 
 # Keep the invocation path instead of resolving it. On Windows this allows
@@ -135,7 +135,7 @@ def candidate_assets(root: Path) -> list[Path]:
         path
         for report_dir in find_report_dirs(root)
         for path in report_dir.rglob("*")
-        if path.is_file() and path.suffix.lower() in allowed
+        if path.is_file() and path.suffix.lower() in allowed and not is_pptx_preview(path, report_dir)
     ]
 
 

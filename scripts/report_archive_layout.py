@@ -37,6 +37,11 @@ def is_valid_report_dir_name(name: str) -> bool:
     return report_date(name) is not None
 
 
+def is_pptx_preview(path: Path, report_dir: Path) -> bool:
+    return (path.parent == report_dir and path.suffix == ".png"
+            and path.with_suffix(".pptx").is_file())
+
+
 def find_report_dirs(root: Path) -> list[Path]:
     """Find final report directories without assuming category root names."""
     found: list[Path] = []

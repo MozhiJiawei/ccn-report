@@ -64,6 +64,17 @@ class ReportArchiveLayoutTests(unittest.TestCase):
 
 
 class MonthlyPackageTests(unittest.TestCase):
+    def test_release_preserves_same_name_pptx_preview(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            report = root / "AI模型" / "20260908-survey-codex"
+            report.mkdir(parents=True)
+            (report / "report.pptx").write_bytes(b"slide")
+            (report / "report.png").write_bytes(b"preview")
+            (report / "diagram.png").write_bytes(b"other asset")
+
+            self.assertEqual(release.candidate_assets(root), [report / "diagram.png"])
+
     def test_offline_release_contains_only_monthly_packages_and_assembler(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "repo"
